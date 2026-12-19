@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# результаты и графики воспроизводятся командами make exp / make report
+results/*.csv
+results/*.json
+figures/*.pdf
+!figures/.gitkeep
+
+# временные файлы LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.bbl
+*.blg
+
+dist/
+.venv/

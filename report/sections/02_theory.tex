@@ -1,0 +1,526 @@
+% ======================================================================
+%  Раздел 1. Теоретические сведения
+% ======================================================================
+\section{Теоретические сведения}
+
+\subsection{Классификация интегральных уравнений}
+
+\begin{definition}
+Интегральным уравнением называют уравнение, в котором неизвестная функция
+входит под знак интеграла. Если неизвестная функция встречается только под
+интегралом, уравнение относят к \emph{первому роду}; если и вне интеграла —
+ко \emph{второму роду}.
+\end{definition}
+
+Классификация проводится по трём независимым признакам: по пределам
+интегрирования, по роду и по характеру зависимости от неизвестной функции.
+
+\textbf{По пределам интегрирования.} Если пределы фиксированы, уравнение
+называют уравнением \emph{Фредгольма}:
+\begin{align}
+  \int_a^b K(x,t)\,u(t)\,dt &= f(x), \label{eq:fred1}\\
+  u(x) - \lambda \int_a^b K(x,t)\,u(t)\,dt &= f(x). \label{eq:fred2}
+\end{align}
+Если верхний предел переменный, уравнение называют уравнением
+\emph{Вольтерры}:
+\begin{equation}
+  u(x) - \lambda \int_a^x K(x,t)\,u(t)\,dt = f(x). \label{eq:volt}
+\end{equation}
+Формально \eqref{eq:volt} получается из \eqref{eq:fred2} ядром
+$K(x,t)\theta(x-t)$, где $\theta$ — функция Хевисайда. Такое ядро разрывно,
+поэтому уравнения Вольтерры рассматривают отдельно: при непрерывном ядре они
+не имеют характеристических значений, и решение единственно при любом
+$\lambda$.
+
+\textbf{По характеру нелинейности.} Наиболее общее нелинейное уравнение
+второго рода — уравнение \emph{Урысона}
+\begin{equation}
+  u(x) = f(x) + \lambda \int_a^b K\big(x,t,u(t)\big)\,dt .
+  \label{eq:urysohn}
+\end{equation}
+Если ядро факторизуется, $K(x,t,u)=K(x,t)\,g(t,u)$, получается уравнение
+\emph{Гаммерштейна}
+\begin{equation}
+  \boxed{\;u(x) = f(x) + \lambda \int_a^b K(x,t)\, g\big(t,u(t)\big)\, dt\;}
+  \label{eq:hammerstein}
+\end{equation}
+При $g(t,u)\equiv u$ уравнение \eqref{eq:hammerstein} превращается в линейное
+\eqref{eq:fred2}. Отметим, что в литературе нелинейность часто записывают как
+$g(u)$; в этой работе допускается зависимость от $t$, что соответствует
+постановке задачи, в которой нелинейность имеет разный вес в разных точках
+отрезка.
+
+\textbf{Соотношение классов.} Всякое уравнение Гаммерштейна является
+уравнением Урысона с ядром $K(x,t)g(t,u)$. Обратное неверно: ядро
+$K(x,t,u)=xt\,u^2+x^2t\,u$, рассматриваемое в тестах~3 и~4, не факторизуется
+в произведение $K(x,t)\,g(t,u)$, поскольку содержит два слагаемых с разной
+степенью по $u$ и по $x$. Поэтому методы, реализованные для уравнения
+Урысона, должны работать и с уравнением Гаммерштейна, но не наоборот: в
+частности, якобиан дискретной задачи для уравнения Гаммерштейна диагонален по
+нелинейности (см. раздел~\ref{sec:jacobians}), а для уравнения Урысона — нет.
+
+Сводка классификации приведена в таблице~\ref{tab:class}.
+
+\begin{table}[htbp]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Классификация интегральных уравнений}\label{tab:class}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Признак & Виды & Пример \\
+    \midrule
+    Пределы & Фредгольм, Вольтерра & \eqref{eq:fred2}, \eqref{eq:volt} \\
+    Род & первый, второй & \eqref{eq:fred1}, \eqref{eq:fred2} \\
+    Линейность & линейное, нелинейное & \eqref{eq:fred2}, \eqref{eq:urysohn} \\
+    Вид нелинейности & Урысон, Гаммерштейн & \eqref{eq:urysohn}, \eqref{eq:hammerstein} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Условия существования и единственности}\label{sec:existence}
+
+Пусть $C[a,b]$ — пространство непрерывных на $[a,b]$ функций с нормой
+$\ninf{u}=\max_{x\in[a,b]}|u(x)|$. Запишем оба уравнения в виде $u=Tu$,
+где оператор $T$ действует по правилу
+\begin{equation}
+  (Tu)(x) = f(x) + \lambda\int_a^b \mathcal{K}\big(x,t,u(t)\big)\,dt,
+  \qquad
+  \mathcal{K} =
+  \begin{cases}
+    K(x,t)\,g(t,u), & \text{Гаммерштейн,}\\
+    K(x,t,u), & \text{Урысон.}
+  \end{cases}
+  \label{eq:operator}
+\end{equation}
+
+\paragraph{Уравнение Гаммерштейна.}
+\begin{theorem}[существование и единственность]\label{th:ham}
+Пусть $K$ непрерывно на $[a,b]\times[a,b]$ и $|K(x,t)|\le M$, функция $f$
+непрерывна, а $g(t,u)$ непрерывна по совокупности переменных и удовлетворяет
+условию Липшица по $u$ равномерно по $t$:
+\begin{equation}
+  |g(t,u)-g(t,v)| \le L\,|u-v|
+  \qquad \forall\, t\in[a,b],\ \forall\, u,v\in\R .
+  \label{eq:lipschitz}
+\end{equation}
+Если
+\begin{equation}
+  q := |\lambda|\,L\,M\,(b-a) < 1,
+  \label{eq:contraction-h}
+\end{equation}
+то $T$ — сжатие $C[a,b]$, и уравнение \eqref{eq:hammerstein} имеет
+единственное решение $u^*\in C[a,b]$.
+\end{theorem}
+
+\begin{proof}
+Оценим разность значений оператора:
+\begin{equation}
+  \big|(Tu)(x)-(Tv)(x)\big|
+  \le |\lambda|\int_a^b |K(x,t)|\,|g(t,u(t))-g(t,v(t))|\,dt
+  \le |\lambda|\,M\,L\,(b-a)\,\ninf{u-v}.
+\end{equation}
+Правая часть не зависит от $x$, поэтому
+$\ninf{Tu-Tv}\le q\,\ninf{u-v}$. При $q<1$ оператор является сжатием, и по
+принципу Банаха у него есть единственная неподвижная точка; непрерывность
+$u^*$ следует из того, что $T$ отображает $C[a,b]$ в себя.
+\end{proof}
+
+\paragraph{Уравнение Урысона.}
+\begin{theorem}[существование и единственность]\label{th:ury}
+Пусть $K(x,t,u)$ непрерывна по совокупности переменных и удовлетворяет
+условию Липшица по $u$ равномерно по $(x,t)$:
+\begin{equation}
+  \big|K(x,t,u)-K(x,t,v)\big| \le L_K\,|u-v|,
+  \qquad L_K=\sup_{x,t,u}\big|\partial_u K(x,t,u)\big|,
+  \label{eq:lipschitz-ury}
+\end{equation}
+где последнее равенство понимается как оценка в области значений решения
+(если $\partial_u K$ непрерывна). Если
+\begin{equation}
+  q := |\lambda|\,L_K\,(b-a) < 1,
+  \label{eq:contraction-u}
+\end{equation}
+то $T$ — сжатие и уравнение \eqref{eq:urysohn} имеет единственное решение
+$u^*\in C[a,b]$.
+\end{theorem}
+
+\begin{proof}
+По теореме о среднем $K(x,t,u)-K(x,t,v)=\partial_u K(x,t,\xi)\,(u-v)$, поэтому
+\begin{equation}
+  \big|(Tu)(x)-(Tv)(x)\big|
+  \le |\lambda|\int_a^b L_K\,|u(t)-v(t)|\,dt
+  \le |\lambda|\,L_K\,(b-a)\,\ninf{u-v}.
+\end{equation}
+Далее — как в теореме~\ref{th:ham}.
+\end{proof}
+
+\begin{remark}
+Обратите внимание на структурное различие условий \eqref{eq:contraction-h} и
+\eqref{eq:contraction-u}: в первом присутствует множитель $M=\sup|K|$, во
+втором его нет, зато $L_K$ мажорирует производную ядра по всем переменным.
+Причина в том, что для уравнения Гаммерштейна нелинейность и ядро разделены,
+поэтому оценка распадается на произведение $L\cdot M$; для уравнения Урысона
+производная ядра уже включает зависимость от $x$ и $t$, и отдельная оценка
+нормы ядра не нужна.
+\end{remark}
+
+\begin{corollary}[априорная оценка]\label{cor:apriori}
+При $q<1$ последовательность $u^{(k+1)}=Tu^{(k)}$ сходится к $u^*$ при любом
+$u^{(0)}\in C[a,b]$, причём
+\begin{equation}
+  \ninf{u^{(k)}-u^*} \le q^k\,\ninf{u^{(0)}-u^*},
+  \qquad
+  \ninf{u^{(k)}-u^*} \le \frac{q^k}{1-q}\,\ninf{u^{(1)}-u^{(0)}} .
+  \label{eq:apriori}
+\end{equation}
+\end{corollary}
+
+\begin{remark}[локальный вариант]
+Условие \eqref{eq:lipschitz} для $g(t,u)=t\,u^2$ не может выполняться на всём
+$\R$, так как $\partial_u g = 2tu$ не ограничена по $u$. В этом случае
+теорема сохраняется в шаре $B(u_0,R)=\{u:\ninf{u-u_0}\le R\}$, если
+дополнительно потребовать инвариантности шара:
+$\ninf{Tu_0-u_0}\le(1-q)R$, где $q$ вычисляется по $L=\sup_{|u|\le R}|\partial_u g|$.
+\end{remark}
+
+\subsection{Итерация Пикара и её обоснование}\label{sec:picard}
+
+Итерация Пикара — это метод простых итераций для уравнения $u=Tu$:
+\begin{equation}
+  u^{(k+1)}(x) = f(x) + \lambda\int_a^b \mathcal{K}\big(x,t,u^{(k)}(t)\big)\,dt,
+  \qquad k=0,1,2,\dots
+  \label{eq:picard}
+\end{equation}
+Из следствия~\ref{cor:apriori} следует, что при $q<1$ она сходится с линейной
+скоростью, а число итераций, необходимое для достижения точности
+$\varepsilon$, оценивается как
+\begin{equation}
+  k \;\ge\; \frac{\ln\big(\varepsilon/\ninf{u^{(0)}-u^*}\big)}{\ln q}.
+  \label{eq:kq}
+\end{equation}
+Поскольку $\ln q<0$ и $q\to1$ при приближении к границе сжатия, число
+итераций неограниченно растёт: при $q=0{,}95$ формула \eqref{eq:kq} даёт
+$\ln 10^{-10}/\ln 0{,}95\approx449$, при $q=0{,}5$ — всего $33$.
+
+Условия \eqref{eq:contraction-h}, \eqref{eq:contraction-u} достаточны, но, как
+правило, сильно завышены. Причина в том, что величина $M(b-a)$ или
+$L_K(b-a)$ мажорирует норму линеаризованного оператора, тогда как фактическая
+скорость локальной сходимости определяется его спектральным радиусом.
+Производная оператора \eqref{eq:operator} по $u$ найдена в
+разделе~\ref{sec:frechet}:
+\begin{equation}
+  \big(T'(u^*)v\big)(x) = \lambda\int_a^b \partial_u\mathcal{K}\big(x,t,u^*(t)\big)\,v(t)\,dt .
+  \label{eq:linearized}
+\end{equation}
+
+\begin{theorem}[локальная сходимость]\label{th:local}
+Пусть $T$ непрерывно дифференцируем в окрестности решения $u^*$ и
+$\rho=\rho\big(T'(u^*)\big)$ — спектральный радиус оператора
+\eqref{eq:linearized}. Если $\rho<1$, итерация \eqref{eq:picard} сходится к
+$u^*$ при начальном приближении из некоторой окрестности; если $\rho>1$, она
+расходится.
+\end{theorem}
+
+Для тестовых задач с вырожденным ядром $K(x,t)=xt$ оператор
+\eqref{eq:linearized} имеет конечный ранг, и $\rho$ вычисляется аналитически.
+Для уравнения Гаммерштейна с $g(t,u)=t\,u^2$ имеем
+$\partial_u g=2tu$, поэтому
+\begin{equation}
+  \big(T'(u^*)v\big)(x)
+  = \lambda\int_0^1 xt\cdot 2t\,u^*(t)\,v(t)\,dt
+  = \lambda x\int_0^1 2t^2u^*(t)v(t)\,dt ,
+\end{equation}
+то есть оператор ранга один с собственным вектором $x$ и собственным числом
+\begin{equation}
+  \rho_{\Ham}(\lambda) = |\lambda|\int_0^1 2t^3u^*(t)\,dt .
+  \label{eq:rho-h}
+\end{equation}
+Для уравнения Урысона с $K=xt\,u^2+x^2t\,u$ имеем
+$\partial_u K=2xtu+x^2t$, поэтому
+\begin{equation}
+  \big(T'(u^*)v\big)(x)
+  = \lambda\int_0^1\big(2xt\,u^*(t)+x^2t\big)v(t)\,dt
+  = \lambda\Big[x\int_0^1 2t\,u^*(t)v(t)\,dt + x^2\int_0^1 t\,v(t)\,dt\Big].
+  \label{eq:rho-u}
+\end{equation}
+Оператор \eqref{eq:rho-u} имеет ранг два: его образ натянут на функции $x$ и
+$x^2$. Поэтому $\rho$ находится как наибольшее по модулю собственное число
+матрицы $2\times2$. Полагая $v=ax+bx^2$ и приравнивая коэффициенты, получаем
+\begin{equation}
+  \begin{pmatrix} a\\ b\end{pmatrix}
+  = \lambda\, C\begin{pmatrix} a\\ b\end{pmatrix},
+  \qquad
+  C=\begin{pmatrix}
+    2\displaystyle\int_0^1 t^2u^*(t)\,dt & 2\displaystyle\int_0^1 t^3u^*(t)\,dt\\[2mm]
+    \tfrac13 & \tfrac14
+  \end{pmatrix},
+  \label{eq:matrixC}
+\end{equation}
+откуда $\rho_{\Ury}(\lambda)=|\lambda|\,\rho(C)$.
+
+\begin{example}[тест 1, Гаммерштейн]
+$u^*(t)=t$, поэтому по \eqref{eq:rho-h}
+$\rho=2|\lambda|\int_0^1 t^4dt=2|\lambda|/5$, то есть итерация Пикара сходится
+при $|\lambda|<2{,}5$. Достаточное условие \eqref{eq:contraction-h} при
+$L=2$, $M=1$, $b-a=1$ даёт $|\lambda|<0{,}5$ — в пять раз строже.
+\end{example}
+
+\begin{example}[тест 2, Гаммерштейн]
+$u^*(t)=e^t$, поэтому
+$\rho=2|\lambda|\int_0^1 t^3e^tdt=|\lambda|(12-4e)\approx1{,}1269|\lambda|$, и
+граница равна $|\lambda|<0{,}887$. Достаточное условие даёт
+$|\lambda|<1/(2e)\approx0{,}184$, то есть в $4{,}8$ раза строже.
+\end{example}
+
+\begin{example}[тест 3, Урысон]
+$u^*(t)=t$, поэтому
+$C=\begin{pmatrix}1/2 & 2/5\\ 1/3 & 1/4\end{pmatrix}$ и
+$\rho(C)\approx0{,}7610$, откуда граница $|\lambda|<1{,}314$. Достаточное
+условие \eqref{eq:contraction-u} при $L_K=3$, $b-a=1$ даёт $|\lambda|<1/3$ —
+в $3{,}9$ раза строже.
+\end{example}
+
+\begin{example}[тест 4, Урысон]
+$u^*(t)=e^t$, поэтому
+$C=\begin{pmatrix}2(e-2) & 2(6-2e)\\ 1/3 & 1/4\end{pmatrix}$ и
+$\rho(C)\approx1{,}6963$, откуда граница $|\lambda|<0{,}590$. Достаточное
+условие при $L_K=2e+1$ даёт $|\lambda|<0{,}155$ — в $3{,}8$ раза строже.
+\end{example}
+
+Все четыре границы проверяются экспериментально в разделе~\ref{sec:res-boundary}.
+
+\subsection{Производная Фреше оператора задачи}\label{sec:frechet}
+
+Обозначим через $A$ интегральный оператор, так что
+$F(u)=u-f-\lambda A(u)=0$ — исходное уравнение.
+
+\paragraph{Уравнение Гаммерштейна.}
+\begin{equation}
+  (Au)(x)=\int_a^b K(x,t)\,g\big(t,u(t)\big)\,dt .
+\end{equation}
+Рассмотрим приращение $h$:
+\begin{equation}
+  \big(A(u+h)-Au\big)(x)=\int_a^b K(x,t)\big[g(t,u+h)-g(t,u)\big]dt .
+\end{equation}
+По теореме о среднем $g(t,u+h)-g(t,u)=\partial_u g(t,\tilde u(t))\,h(t)$, где
+$\tilde u$ лежит между $u$ и $u+h$; в силу непрерывности $\partial_u g$ и
+ограниченности $|K|\le M$ разность
+\begin{equation}
+  \int_a^b K(x,t)\big[\partial_u g(t,\tilde u)-\partial_u g(t,u)\big]h(t)\,dt
+\end{equation}
+оценивается величиной $M\,\omega(h)\,(b-a)\ninf{h}$, где
+$\omega(h)\to0$ при $\ninf{h}\to0$ равномерно по $x$. Следовательно,
+\begin{equation}
+  \boxed{\;\big(A'(u)h\big)(x)=\int_a^b K(x,t)\,\partial_u g\big(t,u(t)\big)\,h(t)\,dt\;}
+  \label{eq:frechet-h}
+\end{equation}
+и $\ninf{A'(u)h}\le M L(b-a)\ninf{h}$. Тогда
+\begin{equation}
+  F'(u)h = h - \lambda\int_a^b K(x,t)\,\partial_u g\big(t,u(t)\big)\,h(t)\,dt .
+  \label{eq:Fprime-h}
+\end{equation}
+
+\paragraph{Уравнение Урысона.}
+Аналогично,
+\begin{equation}
+  \big(A(u+h)-Au\big)(x)=\int_a^b\Big[K(x,t,u+h)-K(x,t,u)\Big]dt
+  =\int_a^b\partial_u K\big(x,t,u(t)\big)h(t)\,dt + o\big(\ninf{h}\big),
+\end{equation}
+поэтому
+\begin{equation}
+  \boxed{\;\big(A'(u)h\big)(x)=\int_a^b \partial_u K\big(x,t,u(t)\big)\,h(t)\,dt\;}
+  \label{eq:frechet-u}
+\end{equation}
+и $\ninf{A'(u)h}\le L_K(b-a)\ninf{h}$, а
+\begin{equation}
+  F'(u)h = h - \lambda\int_a^b \partial_u K\big(x,t,u(t)\big)\,h(t)\,dt .
+  \label{eq:Fprime-u}
+\end{equation}
+
+\begin{remark}
+Операторы $A'(u)$ в \eqref{eq:frechet-h} и \eqref{eq:frechet-u} интегральные с
+непрерывными ядрами, то есть компактны. Поэтому $F'(u)=I-\lambda A'(u)$ есть
+оператор вида «тождественный минус компактный». По альтернативе Фредгольма он
+обратим тогда и только тогда, когда $1\notin\sigma\big(\lambda A'(u)\big)$,
+то есть когда $\rho\big(\lambda A'(u)\big)\ne1$. Это объясняет сразу два
+наблюдения из экспериментов: условие сходимости итерации Пикара
+($\rho<1$) и причину вырождения якобиана метода Ньютона ($\rho=1$).
+\end{remark}
+
+\begin{remark}
+Оценки $\ninf{A'(u)h}\le q\ninf{h}$ с $q$ из \eqref{eq:contraction-h},
+\eqref{eq:contraction-u} показывают, что $\ninf{\lambda A'(u)}<1$ влечёт
+$\rho<1$; обратное неверно, поскольку норма оператора может существенно
+превосходить его спектральный радиус. Именно это наблюдается в
+разделе~\ref{sec:res-boundary}.
+\end{remark}
+
+\subsection{Квадратурные формулы: узлы, веса, погрешности}\label{sec:quadratures}
+
+Все методы работы опираются на замену интеграла конечной суммой:
+\begin{equation}
+  \int_a^b\varphi(t)\,dt \approx \sum_{j=0}^{N-1} w_j\,\varphi(t_j).
+  \label{eq:quad}
+\end{equation}
+Ниже перечислены три использованных правила с явными определениями узлов
+$t_j$ и весов $w_j$.
+
+\paragraph{1. Составная формула трапеций.}
+Отрезок делится на $n=N-1$ равных частей с шагом $h=(b-a)/n$. Узлы и веса:
+\begin{equation}
+  t_j=a+jh,\quad j=0,\dots,n;
+  \qquad
+  w_0=w_n=\frac{h}{2},\quad w_j=h \ \ (0<j<n).
+  \label{eq:trap}
+\end{equation}
+Правило точно для линейных функций. Для дважды непрерывно дифференцируемой
+$\varphi$ погрешность равна
+\begin{equation}
+  \int_a^b\varphi\,dt-\sum_j w_j\varphi(t_j)
+  =-\frac{(b-a)h^2}{12}\,\varphi''(\xi),\qquad \xi\in(a,b),
+  \label{eq:trap-err}
+\end{equation}
+то есть имеет второй порядок: $O(h^2)$. Сумма весов равна $b-a$, а веса
+положительны, что обеспечивает устойчивость правила.
+
+\paragraph{2. Составная формула Симпсона.}
+Число интервалов $n$ чётно, $h=(b-a)/n$, узлы $t_j=a+jh$. Веса задаются
+шаблоном $1,4,2,4,\dots,4,2,4,1$:
+\begin{equation}
+  w_j=\frac{h}{3}\cdot
+  \begin{cases}
+    1, & j=0 \text{ или } j=n,\\
+    4, & j \text{ нечётно},\\
+    2, & j \text{ чётно}, \ 0<j<n.
+  \end{cases}
+  \label{eq:simp}
+\end{equation}
+Правило точно для кубических многочленов, и для
+$\varphi\in C^4[a,b]$
+\begin{equation}
+  \int_a^b\varphi\,dt-\sum_j w_j\varphi(t_j)
+  =-\frac{(b-a)h^4}{180}\,\varphi^{(4)}(\xi),
+  \label{eq:simp-err}
+\end{equation}
+то есть $O(h^4)$.
+
+\paragraph{3. Квадратура Гаусса--Лежандра.}
+Узлы не равномерны: это корни многочлена Лежандра $P_N$ на $[-1,1]$,
+переведённые на $[a,b]$:
+\begin{equation}
+  t_j=\frac{a+b}{2}+\frac{b-a}{2}\,\xi_j,
+  \qquad P_N(\xi_j)=0,
+  \qquad
+  w_j=\frac{b-a}{2}\cdot\frac{2}{(1-\xi_j^2)\big[P_N'(\xi_j)\big]^2}.
+  \label{eq:gauss}
+\end{equation}
+Правило точно для всех многочленов степени $2N-1$ и имеет максимальный
+возможный порядок точности при данном числе узлов. Для
+$\varphi\in C^{2N}[a,b]$
+\begin{equation}
+  \int_a^b\varphi\,dt-\sum_j w_j\varphi(t_j)
+  =\frac{(b-a)^{2N+1}(N!)^4}{(2N+1)\big((2N)!\big)^3}\,\varphi^{(2N)}(\xi).
+  \label{eq:gauss-err}
+\end{equation}
+Если $\varphi$ аналитична в окрестности отрезка, погрешность убывает
+\emph{экспоненциально} по $N$: $e_N=O(\varrho^{-2N})$ с $\varrho>1$,
+определяемым расположением особенностей. Поэтому на гладких данных квадратура
+Гаусса позволяет достичь машинной точности при умеренном $N$, тогда как
+равномерные сетки дают лишь алгебраический порядок.
+
+Роль этих оценок в методе Нистрёма двояка. Во-первых, они определяют
+величину $\tau_h$ в оценке \eqref{eq:nystrom-bound} и, значит, порядок
+сходимости по сетке. Во-вторых, из них следует, что для полиномиального
+решения (тесты 1 и 3: $u=x$, подынтегральное выражение — многочлен по $t$)
+квадратуры Гаусса и Симпсона точны, и наблюдаемая погрешность определяется
+только округлением. Это подтверждается в разделе~\ref{sec:res-grid}: в
+таблицах~\ref{tab:err14} для теста~3 погрешности Гаусса и Симпсона равны
+$10^{-16}$ на всех сетках.
+
+\subsection{Метод Нистрёма и оценка его погрешности}\label{sec:nystrom}
+
+Заменим интеграл в \eqref{eq:operator} квадратурной суммой \eqref{eq:quad}.
+Приближение $U_j\approx u(t_j)$ в узлах удовлетворяет системе нелинейных
+алгебраических уравнений
+\begin{equation}
+  U_i = f(t_i) + \lambda\sum_{j=0}^{N-1} w_j\,\mathcal{K}\big(t_i,t_j,U_j\big),
+  \qquad i=0,\dots,N-1,
+  \label{eq:nystrom}
+\end{equation}
+или, в матричном виде,
+\begin{equation}
+  \boxed{\;F(U)\equiv U-\Phi(U)=0\;},\qquad
+  \Phi(U)=\mathcal F+\lambda\,A(U)\,\mathbf 1 ,
+  \label{eq:nystrom-matrix}
+\end{equation}
+где $\mathcal F_i=f(t_i)$, $A_{ij}(U)=w_j\,\mathcal{K}(t_i,t_j,U_j)$, а
+$\mathbf 1$ — вектор из единиц (то есть $\Phi_i=\mathcal F_i+\lambda\sum_jA_{ij}$).
+
+Для вычисления решения в произвольной точке $x$ служит \emph{нистрёмовский
+интерполянт}, получаемый подстановкой $U$ в правую часть уравнения:
+\begin{equation}
+  u_h(x)=f(x)+\lambda\sum_{j=0}^{N-1}w_j\,\mathcal{K}\big(x,t_j,U_j\big).
+  \label{eq:interpolant}
+\end{equation}
+
+\begin{theorem}[погрешность метода Нистрёма]\label{th:nystrom}
+Пусть выполнены условия теоремы~\ref{th:ham} или~\ref{th:ury} с $q<1$ и
+квадратура \eqref{eq:quad} сходится на $C[a,b]$. Тогда система
+\eqref{eq:nystrom} имеет единственное решение, дискретный оператор устойчив,
+и
+\begin{equation}
+  \max_i\big|U_i-u^*(t_i)\big|\le\frac{\tau_h}{1-q},
+  \qquad
+  \tau_h=|\lambda|\max_i\Big|\int_a^b\mathcal{K}(t_i,t,u^*)dt
+  -\sum_j w_j\mathcal{K}(t_i,t_j,u^*(t_j))\Big| .
+  \label{eq:nystrom-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Обозначим $e_i=U_i-u^*(t_i)$. Вычитая из \eqref{eq:nystrom} равенство
+$u^*(t_i)=f(t_i)+\lambda\int\mathcal{K}(t_i,t,u^*)dt$ и пользуясь условием
+Липшица, получаем
+\begin{equation}
+  \max_i|e_i|\le q\,\max_j|e_j|+\tau_h ,
+\end{equation}
+откуда при $q<1$ следует \eqref{eq:nystrom-bound}.
+\end{proof}
+
+Итак, точность метода определяется двумя факторами: погрешностью квадратуры
+$\tau_h$ и коэффициентом устойчивости $1/(1-q)$. Вблизи границы сжатия
+($q\to1$) метод Нистрёма становится плохо обусловленным, что проявляется и в
+росте $\cond J$ с приближением $\rho$ к единице.
+
+\subsection{Метод Ньютона для дискретной системы}\label{sec:newton}
+
+Система \eqref{eq:nystrom-matrix} решается методом Ньютона. Матрица Якоби
+вычисляется аналитически (вывод для обоих классов — в
+разделе~\ref{sec:jacobians}):
+\begin{equation}
+  J(U)=I-\lambda\,A_u(U),\qquad
+  \big[A_u(U)\big]_{ij}=w_j\,\partial_u\mathcal{K}\big(t_i,t_j,U_j\big),
+  \label{eq:jacobian}
+\end{equation}
+и итерация имеет вид
+\begin{equation}
+  U^{(k+1)}=U^{(k)}-\big[J(U^{(k)})\big]^{-1}F(U^{(k)}).
+  \label{eq:newton}
+\end{equation}
+
+\begin{theorem}[квадратичная сходимость]\label{th:newton}
+Пусть $F$ дважды непрерывно дифференцируема в окрестности решения $U^*$,
+$J(U^*)$ невырождена и $U^{(0)}$ достаточно близко к $U^*$. Тогда итерация
+\eqref{eq:newton} сходится, причём
+\begin{equation}
+  \big\|U^{(k+1)}-U^*\big\|\le C\,\big\|U^{(k)}-U^*\big\|^2,
+  \qquad C=\tfrac12\big\|J(U^*)^{-1}\big\|\max\|F''\| .
+  \label{eq:quadratic}
+\end{equation}
+\end{theorem}
+
+Невырожденность $J(U^*)$ эквивалентна условию $\rho\ne1$: собственные числа
+$J$ равны $1-\mu$, где $\mu\in\sigma(\lambda A_u)$, поэтому $\det J=0$ тогда и
+только тогда, когда $\rho(\lambda A_u)=1$. В этой точке метод Ньютона теряет
+сходимость, а $\cond J\to\infty$ — это наблюдается в эксперименте при
+$\lambda=2{,}5$ для теста~1 и при $\lambda\approx0{,}59$ для теста~4.

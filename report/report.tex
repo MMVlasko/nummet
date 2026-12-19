@@ -1,0 +1,146 @@
+% !TEX program = xelatex
+% ======================================================================
+%  Курсовая работа:
+%  «Численное решение нелинейных интегральных уравнений
+%    Гаммерштейна и Урысона второго рода»
+%  Сборка: latexmk -xelatex report.tex
+% ======================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption}
+\usepackage{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\geometry{left=2.5cm,right=1.5cm,top=2cm,bottom=2cm}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2\baselineskip}
+\setlength{\emergencystretch}{3em}
+
+% ------------------------- шрифты -------------------------------------
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+
+% ------------------------- нумерация ----------------------------------
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\ninf}[1]{\lVert #1 \rVert_\infty}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ham}{\text{Г}}
+\newcommand{\Ury}{\text{У}}
+
+% ------------------------- листинги -----------------------------------
+\definecolor{codekw}{rgb}{0.10,0.20,0.55}
+\definecolor{codecm}{rgb}{0.20,0.45,0.20}
+\definecolor{codestr}{rgb}{0.60,0.15,0.15}
+\definecolor{codenum}{rgb}{0.45,0.45,0.45}
+\definecolor{codebg}{rgb}{0.975,0.975,0.975}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codestr},
+  numbers=left,
+  numberstyle=\tiny\color{codenum},
+  numbersep=8pt,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{black!25},
+  framesep=4pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+  tabsize=4,
+  upquote=true,
+  extendedchars=true,
+  captionpos=b,
+  xleftmargin=18pt,
+  aboveskip=1.0em,
+  belowskip=0.8em,
+}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% ======================================================================
+%                        ТИТУЛЬНЫЙ ЛИСТ
+% ======================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+
+  {\large\bfseries Курсовая работа}\\[0.35cm]
+  {\normalsize по дисциплине «Численные методы»}\\[1.8cm]
+
+  {\LARGE\bfseries Численное решение нелинейных\\[0.25cm]
+   интегральных уравнений\\[0.25cm]
+   Гаммерштейна и Урысона\\[0.25cm]
+   второго рода}\\[0.9cm]
+
+  {\large Метод Нистрёма, итерация Пикара\\[0.15cm]
+   и метод Ньютона для двух классов уравнений}\\[2.2cm]
+
+  \begin{flushright}
+    \begin{tabular}{@{}l@{}}
+      Выполнил(а): \rule{5.2cm}{0.4pt} \\
+      Группа: \rule{6.2cm}{0.4pt} \\
+      Руководитель: \rule{5.2cm}{0.4pt} \\
+      Оценка: \rule{6.5cm}{0.4pt} \\
+    \end{tabular}
+  \end{flushright}
+
+  \vfill
+  {\large 2026}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ======================================================================
+\tableofcontents
+\newpage
+
+% ======================================================================
+\input{sections/01_intro}
+\input{sections/02_theory}
+\input{sections/03_methods}
+\input{sections/04_tests}
+\input{sections/05_implementation}
+\input{sections/06_results}
+\input{sections/07_conclusion}
+\input{sections/biblio}
+\clearpage
+\appendix
+\input{sections/08_appendix}
+
+\end{document}

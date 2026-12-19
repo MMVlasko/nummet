@@ -1,0 +1,250 @@
+% ======================================================================
+%  Раздел 3. Тестовые задачи
+% ======================================================================
+\section{Тестовые задачи}\label{sec:tests}
+
+\subsection{Принцип построения}
+
+Во всех тестах с известным решением (1--4) используется обратный приём:
+сначала выбирается функция $u(x)$, затем она подставляется в уравнение, и
+свободный член вычисляется точно:
+\begin{equation}
+  f(x)=u(x)-\lambda\int_a^b \mathcal{K}\big(x,t,u(t)\big)\,dt .
+  \label{eq:f-from-u}
+\end{equation}
+Если интеграл в \eqref{eq:f-from-u} берётся аналитически, получается задача с
+известным точным решением, и погрешность численного метода вычисляется
+напрямую как $\max_i|u_h(x_i)-u(x_i)|$. Во всех тестах интегралы элементарны,
+что позволяет выписать $f$ в замкнутой форме.
+
+Корректность построения проверена численно: при подстановке точного решения в
+дискретную систему с квадратурой Гаусса--Лежандра ($N=120$) невязка
+составляет $10^{-16}$--$10^{-13}$, то есть определяется только округлением
+(см. \texttt{tests/test\_problems.py}).
+
+Тесты~1 и~2 относятся к уравнению Гаммерштейна с нелинейностью
+$g(t,u)=t\,u^2$ и ядром $K(x,t)=xt$; тесты~3 и~4 — к уравнению Урысона с
+ядром $K(x,t,u)=xt\,u^2+x^2t\,u$. Во всех четырёх случаях $[a,b]=[0,1]$.
+
+\subsection{Тест 1: уравнение Гаммерштейна, полиномиальное решение}
+
+\paragraph{Постановка.}
+\begin{equation}
+  u(x)=x,\qquad g(t,u)=t\,u^2,\qquad K(x,t)=xt,\qquad [a,b]=[0,1].
+\end{equation}
+
+\paragraph{Вывод правой части.}
+При $u(t)=t$ подынтегральное выражение равно
+$xt\cdot t\cdot t^2=xt^4$, поэтому
+\begin{equation}
+  \int_0^1 xt\cdot t\cdot t^2\,dt
+  =x\int_0^1 t^4\,dt
+  =x\cdot\frac{1}{5}=\frac{x}{5},
+\end{equation}
+и, следовательно,
+\begin{equation}
+  \boxed{\;f(x)=x\left(1-\frac{\lambda}{5}\right)\;}
+  \label{eq:f1}
+\end{equation}
+
+\paragraph{Аналитические характеристики.}
+Производная нелинейности $\partial_ug=2tu$, поэтому на ветви $u=x$
+\begin{equation}
+  \rho(\lambda)=2|\lambda|\int_0^1 t^4\,dt=\frac{2|\lambda|}{5},
+  \qquad |\lambda|^{*}=2{,}5 .
+\end{equation}
+Достаточное условие сжатия: $L=2$ (так как $|\partial_ug|\le2|u|\le2$ при
+$|u|\le1$), $M=\sup|xt|=1$, откуда $|\lambda|<0{,}5$.
+
+\subsection{Тест 2: уравнение Гаммерштейна, трансцендентное решение}
+
+\paragraph{Постановка.}
+\begin{equation}
+  u(x)=e^x,\qquad g(t,u)=t\,u^2,\qquad K(x,t)=xt,\qquad [a,b]=[0,1].
+\end{equation}
+
+\paragraph{Вывод правой части.}
+При $u(t)=e^t$ подынтегральное выражение равно $xt\cdot t\cdot e^{2t}=xt^2e^{2t}$,
+поэтому нужен интеграл
+\begin{equation}
+  \int_0^1 t^2e^{2t}\,dt .
+\end{equation}
+Первобразная находится двукратным интегрированием по частям:
+\begin{equation}
+  \int t^2e^{2t}dt=e^{2t}\left(\frac{t^2}{2}-\frac{t}{2}+\frac14\right),
+\end{equation}
+что проверяется дифференцированием. Подстановка пределов даёт
+\begin{equation}
+  \int_0^1 t^2e^{2t}\,dt
+  =e^2\left(\frac12-\frac12+\frac14\right)-\left(0-0+\frac14\right)
+  =\frac{e^2-1}{4},
+\end{equation}
+то есть
+\begin{equation}
+  \boxed{\;f(x)=e^{x}-\lambda\,x\,\frac{e^2-1}{4}\;}
+  \label{eq:f2}
+\end{equation}
+
+\paragraph{Аналитические характеристики.}
+Здесь $\partial_ug=2te^t$, поэтому
+\begin{equation}
+  \rho(\lambda)=2|\lambda|\int_0^1 t^3e^t\,dt
+  =|\lambda|\big(12-4e\big)\approx1{,}1269\,|\lambda|,
+  \qquad |\lambda|^{*}\approx0{,}887 .
+\end{equation}
+Достаточное условие: $L=2e$ (так как $\max|u|=e$), $M=1$, откуда
+$|\lambda|<1/(2e)\approx0{,}184$.
+
+\subsection{Тест 3: уравнение Урысона, полиномиальное решение}
+
+\paragraph{Постановка.}
+\begin{equation}
+  u(x)=x,\qquad K(x,t,u)=xt\,u^2+x^2t\,u,\qquad [a,b]=[0,1].
+\end{equation}
+
+\paragraph{Вывод правой части.}
+При $u(t)=t$ ядро принимает вид
+\begin{equation}
+  K(x,t,t)=xt\cdot t^2+x^2t\cdot t=xt^3+x^2t^2,
+\end{equation}
+поэтому
+\begin{equation}
+  \int_0^1\big(xt^3+x^2t^2\big)dt
+  =x\int_0^1t^3dt+x^2\int_0^1t^2dt
+  =\frac{x}{4}+\frac{x^2}{3},
+\end{equation}
+и, так как $u(x)=x$,
+\begin{equation}
+  \boxed{\;f(x)=x-\lambda\left(\frac{x}{4}+\frac{x^2}{3}\right)\;}
+  \label{eq:f3}
+\end{equation}
+
+\paragraph{Аналитические характеристики.}
+Производная ядра по решению:
+$\partial_uK=2xtu+x^2t$, на ветви $u(t)=t$ имеем
+$\partial_uK=2xt^2+x^2t$. Матрица $C$ из \eqref{eq:matrixC} принимает вид
+\begin{equation}
+  C=\begin{pmatrix}
+    2\int_0^1t^3dt & 2\int_0^1t^4dt\\
+    \int_0^1t^2dt & \int_0^1t^3dt
+  \end{pmatrix}
+  =\begin{pmatrix} 1/2 & 2/5\\ 1/3 & 1/4\end{pmatrix},
+\end{equation}
+её собственные числа равны $0{,}76095$ и $-0{,}01095$, поэтому
+\begin{equation}
+  \rho(\lambda)\approx0{,}7610\,|\lambda|,
+  \qquad |\lambda|^{*}\approx1{,}314 .
+\end{equation}
+Достаточное условие: $L_K=\sup|\partial_uK|\le2\cdot1\cdot1+1=3$, откуда
+$|\lambda|<1/3$.
+
+\subsection{Тест 4: уравнение Урысона, трансцендентное решение}
+
+\paragraph{Постановка.}
+\begin{equation}
+  u(x)=e^x,\qquad K(x,t,u)=xt\,u^2+x^2t\,u,\qquad [a,b]=[0,1].
+\end{equation}
+
+\paragraph{Вывод правой части.}
+При $u(t)=e^t$ ядро равно $xt\,e^{2t}+x^2t\,e^{t}$, поэтому требуются два
+интеграла. Первый:
+\begin{equation}
+  \int t\,e^{2t}dt=e^{2t}\left(\frac{t}{2}-\frac14\right)
+  \;\Longrightarrow\;
+  \int_0^1t\,e^{2t}dt=e^2\left(\frac12-\frac14\right)+\frac14=\frac{e^2+1}{4}.
+\end{equation}
+Второй:
+\begin{equation}
+  \int t\,e^{t}dt=e^{t}(t-1)
+  \;\Longrightarrow\;
+  \int_0^1t\,e^{t}dt=e\cdot0-(0-1)=1 .
+\end{equation}
+Следовательно,
+\begin{equation}
+  \boxed{\;f(x)=e^{x}-\lambda\left(x\,\frac{e^2+1}{4}+x^2\right)\;}
+  \label{eq:f4}
+\end{equation}
+
+\paragraph{Аналитические характеристики.}
+На ветви $u(t)=e^t$ имеем $\partial_uK=2xt\,e^t+x^2t$, поэтому
+\begin{equation}
+  C=\begin{pmatrix}
+    2\int_0^1t^2e^tdt & 2\int_0^1t^3e^tdt\\
+    1/3 & 1/4
+  \end{pmatrix}
+  =\begin{pmatrix}
+    2(e-2) & 2(6-2e)\\
+    1/3 & 1/4
+  \end{pmatrix},
+\end{equation}
+где использованы $\int_0^1t^2e^tdt=e-2$ и
+$\int_0^1t^3e^tdt=6-2e$. Собственные числа $C$ равны $1{,}69628$ и
+$-0{,}00973$, откуда
+\begin{equation}
+  \rho(\lambda)\approx1{,}6963\,|\lambda|,
+  \qquad |\lambda|^{*}\approx0{,}590 .
+\end{equation}
+Достаточное условие: $L_K=2e+1\approx6{,}437$, откуда $|\lambda|<0{,}155$.
+
+\subsection{Тест 5: задачи без точного решения}
+
+Для проверки сходимости по сгущению сетки (правило Рунге) используются две
+задачи с гладким гауссовым ядром, для которых точное решение неизвестно.
+
+\paragraph{Тест 5а (Гаммерштейн).}
+\begin{equation}
+  K(x,t)=e^{-(x-t)^2},\qquad g(t,u)=\sin u+t,\qquad
+  f(x)=1+\tfrac12\cos(3\pi x),\qquad \lambda=0{,}5 .
+\end{equation}
+Здесь $\partial_ug=\cos u$, поэтому $L=1$ и $M=1$; условие сжатия
+$|\lambda|<1$ выполнено с запасом.
+
+\paragraph{Тест 5б (Урысон).}
+\begin{equation}
+  K(x,t,u)=e^{-(x-t)^2}\sin u,\qquad
+  f(x)=1+\tfrac12\cos(3\pi x),\qquad \lambda=0{,}5 .
+\end{equation}
+Здесь $\partial_uK=e^{-(x-t)^2}\cos u$, поэтому $L_K=1$ и условие сжатия
+также даёт $|\lambda|<1$.
+
+\paragraph{Оценка погрешности.}
+Поскольку точное решение неизвестно, погрешность оценивается по правилу
+Рунге: сравниваются нистрёмовские интерполянты на сетках $N$ и $2N$,
+\begin{equation}
+  d_N=\big\|u_h^{(N)}-u_h^{(2N)}\big\|_\infty,
+  \qquad
+  p=\log_2\frac{d_N}{d_{2N}},
+  \qquad
+  e_h\approx\frac{d_N}{2^p-1}.
+  \label{eq:runge}
+\end{equation}
+
+\subsection{Сводка тестовых задач}
+
+\begin{table}[htbp]
+  \centering\small
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Сводка тестовых задач и аналитических ориентиров}\label{tab:tests}
+  \begin{tabular}{@{}llllcc@{}}
+    \toprule
+    Тест & Уравнение & $u(x)$ & $f(x)$ & $\rho(\lambda)$ & $|\lambda|^{*}$ \\
+    \midrule
+    1 & Гаммерштейн & $x$ & $x\left(1-\frac{\lambda}{5}\right)$
+      & $\frac{2\lambda}{5}$ & 2.500 \\
+    2 & Гаммерштейн & $e^x$ & $e^x-\lambda x\frac{e^2-1}{4}$
+      & $(12-4e)\lambda$ & 0.887 \\
+    3 & Урысон & $x$ & $x-\lambda\left(\frac{x}{4}+\frac{x^2}{3}\right)$
+      & $0.7610\,\lambda$ & 1.314 \\
+    4 & Урысон & $e^x$ & $e^x-\lambda\left(x\frac{e^2+1}{4}+x^2\right)$
+      & $1.6963\,\lambda$ & 0.590 \\
+    5а & Гаммерштейн & --- & $1+\frac12\cos3\pi x$ & --- & --- \\
+    5б & Урысон & --- & $1+\frac12\cos3\pi x$ & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+В таблице $|\lambda|^{*}=1/\rho_{\text{unit}}$ — точная граница сходимости
+итерации Пикара к данной ветви решения (см. раздел~\ref{sec:picard}).
+Отметим, что для теста~5 аналитическая граница через спектральный радиус
+неизвестна, поэтому она определяется численно в
+разделе~\ref{sec:res-boundary}.

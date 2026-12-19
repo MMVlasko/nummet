@@ -1,0 +1,45 @@
+% ======================================================================
+%  Приложение A. Листинги
+% ======================================================================
+\section{Листинги исходного кода}
+
+В приложении приведены ключевые фрагменты пакета. Полные исходники (включая
+сценарии экспериментов и все 114 тестов) входят в архив репозитория;
+листинги извлечены из работающего кода скриптом \texttt{extract\_listings.py}
+автоматически, поэтому они тождественны исполняемым версиям.
+
+\subsection{Квадратуры: узлы и веса}
+
+Реализация формул \eqref{eq:trap} и \eqref{eq:gauss}.
+
+\lstinputlisting[caption={Составная формула трапеций (\texttt{feq/quadratures.py})},
+label={lst:trap}]{listings/01_trapezoid.py}
+
+\lstinputlisting[caption={Квадратура Гаусса--Лежандра (\texttt{feq/quadratures.py})},
+label={lst:gauss}]{listings/02_gauss.py}
+
+\subsection{Задачи: нелинейности и ядра}
+
+\lstinputlisting[caption={Нелинейность $g(t,u)$ и ядро $K(x,t,u)$ с производными
+(\texttt{feq/equations.py})}, label={lst:kernels-a}]{listings/03_kernels.py}
+
+\subsection{Дискретная система и якобиан}
+
+\lstinputlisting[caption={Сборка системы (\texttt{feq/nystrom.py})},
+label={lst:build-a}]{listings/05_build.py}
+
+\lstinputlisting[caption={Матрица $A_u$ и якобиан (\texttt{feq/nystrom.py})},
+label={lst:jacobian-a}]{listings/04_jacobian.py}
+
+\subsection{Решатели}
+
+\lstinputlisting[caption={M1: итерация Пикара (\texttt{feq/solvers.py})},
+label={lst:picard-a}]{listings/06_picard.py}
+
+\lstinputlisting[caption={M2: метод Ньютона (\texttt{feq/solvers.py})},
+label={lst:newton-a}]{listings/07_newton.py}
+
+\subsection{Тесты}
+
+\lstinputlisting[caption={Проверка якобиана конечными разностями
+(\texttt{tests/test\_solvers.py})}, label={lst:testjac-a}]{listings/08_test_jac.py}

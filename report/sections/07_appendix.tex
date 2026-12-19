@@ -1,0 +1,25 @@
+% ======================================================================
+%  Приложение A. Листинги
+% ======================================================================
+\section{Листинги исходного кода}\label{app:code}
+
+Ниже приведены ключевые фрагменты реализации. Полные исходники, тесты и
+сценарии находятся в архиве репозитория (\texttt{feq/}, \texttt{scripts/},
+\texttt{tests/}); листинги получены из них автоматически скриптом
+\texttt{extract\_listings.py}, поэтому они тождественны работающему коду.
+
+\subsection*{A.1. Квадратуры}
+
+\lstinputlisting[caption={Составная формула трапеций (\texttt{feq/quadratures.py})}, label={lst:trap}]{listings/01_trapezoid.py}
+
+\lstinputlisting[caption={Квадратура Гаусса--Лежандра (\texttt{feq/quadratures.py})}, label={lst:gauss}]{listings/02_gauss_legendre.py}
+
+\subsection*{A.2. Нистрёмовский интерполянт}
+
+\lstinputlisting[caption={Вычисление решения в произвольных точках по формуле \eqref{eq:interpolant}}, label={lst:interp}]{listings/05_interpolant.py}
+
+\subsection*{A.3. Тесты}
+
+\lstinputlisting[caption={Тест сходимости M1 к целевой ветви на задачах 1 и 2 (\texttt{tests/test\_solvers.py})}, label={lst:testpicard}]{listings/08_test_picard.py}
+
+\lstinputlisting[caption={Проверка аналитического якобиана конечными разностями}, label={lst:testjac}]{listings/09_test_jacobian.py}
