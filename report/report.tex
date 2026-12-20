@@ -9,6 +9,20 @@
 
 \usepackage{fontspec}
 \usepackage[english,russian]{babel}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {3.5ex \@plus 1ex \@minus .2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {3.25ex\@plus1ex\@minus.2ex}%
+  {1.5ex\@plus.2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\parindent}%
+  {3.25ex\@plus1ex\@minus.2ex}%
+  {1.5ex\@plus.2ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -21,6 +35,8 @@
 \usepackage[font=small,labelfont=bf,justification=centering]{caption}
 \usepackage{geometry}
 \usepackage[hidelinks,unicode]{hyperref}
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 
 \geometry{left=2.5cm,right=1.5cm,top=2cm,bottom=2cm}
 \setlength{\parindent}{1.25cm}
@@ -98,31 +114,43 @@
 %                        ТИТУЛЬНЫЙ ЛИСТ
 % ======================================================================
 \begin{titlepage}
-  \centering
-  \vspace*{1.2cm}
+\begin{center}
+\begin{minipage}{0.92\textwidth}\centering
+  {\large\bfseries Московский авиационный институт\\
+  (национальный исследовательский университет)}\\[12pt]
+  Факультет информационных технологий и прикладной математики\\[10pt]
+  Кафедра вычислительной математики и программирования
+\end{minipage}
 
-  {\large\bfseries Курсовая работа}\\[0.35cm]
-  {\normalsize по дисциплине «Численные методы»}\\[1.8cm]
+\vspace{34mm}
 
-  {\LARGE\bfseries Численное решение нелинейных\\[0.25cm]
-   интегральных уравнений\\[0.25cm]
-   Гаммерштейна и Урысона\\[0.25cm]
-   второго рода}\\[0.9cm]
+{\Large Курсовая работа по курсу\\[4pt] \bfseries {«Численные методы»}}
+\\[9pt]{\large на тему «Численное решение нелинейных
+   интегральных уравнений»\\[15pt] \bfseries{
+  {\large Уравнения Гаммерштейна и Урысона
+   второго рода. Метод Нистрёма, итерация Пикара и метод Ньютона }
+}}
 
-  {\large Метод Нистрёма, итерация Пикара\\[0.15cm]
-   и метод Ньютона для двух классов уравнений}\\[2.2cm]
+\end{center}
 
-  \begin{flushright}
-    \begin{tabular}{@{}l@{}}
-      Выполнил(а): \rule{5.2cm}{0.4pt} \\
-      Группа: \rule{6.2cm}{0.4pt} \\
-      Руководитель: \rule{5.2cm}{0.4pt} \\
-      Оценка: \rule{6.5cm}{0.4pt} \\
-    \end{tabular}
-  \end{flushright}
+\vspace{26mm}
 
-  \vfill
-  {\large 2026}
+\begin{flushright}
+\begin{tabular}{@{}r@{\hspace{1.2em}}l@{}}
+Студент:       & М.\,М.~Власко \\
+Преподаватель: & В.\,Ю.~Гидаспов \\
+Группа:        & М8О-408Б \\
+Дата:          &  \\
+Оценка:        &  \\
+Подпись:       &  \\
+\end{tabular}
+\end{flushright}
+
+\vfill
+
+\begin{center}
+{\bfseries Москва, 2026}
+\end{center}
 \end{titlepage}
 \setcounter{page}{2}
 
